@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Movie Booking</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+    <div class="card booking-card shadow-lg">
+      <div class="card-body">
+
+        <h2 class="title">🎬 Movie Booking</h2>
+        <p class="subtitle">
+          Total Booked
+          <span id="total" class="ticket-count">0</span>
+        </p>
+
+        <input
+          type="text"
+          id="search"
+          class="form-control search-box"
+          placeholder="🔍 Find Seat"
+          oninput="searchSlot()"
+        />
+
+        <form onsubmit="handleFormSubmit(event)" class="row g-2 mt-3">
+          <div class="col-6">
+            <input
+              type="text"
+              name="username"
+              id="username"
+              class="form-control"
+              placeholder="User Name"
+              required
+            />
+          </div>
+
+          <div class="col-4">
+            <input
+              type="number"
+              name="email"
+              id="email"
+              class="form-control"
+              placeholder="Seat No"
+              required
+            />
+          </div>
+
+          <div class="col-2 d-grid">
+            <button type="submit" class="btn btn-add">
+              ADD
+            </button>
+          </div>
+        </form>
+
+        <ul class="list-group booking-list mt-4"></ul>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.1/axios.min.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
