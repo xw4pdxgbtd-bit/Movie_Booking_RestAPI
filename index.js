@@ -1,3 +1,5 @@
+let bookedSeats = [];
+
 window.addEventListener("DOMContentLoaded", () => {
   axios
     .get(
@@ -5,6 +7,7 @@ window.addEventListener("DOMContentLoaded", () => {
     )
     .then((response) => {
       for (let i = 0; i < response.data.length; i++) {
+        bookedSeats.push(response.data[i].email);
         displayUserOnScreen(response.data[i]);
       }
       updateCount();
@@ -15,9 +18,17 @@ window.addEventListener("DOMContentLoaded", () => {
 function handleFormSubmit(event) {
   event.preventDefault();
 
+  const seatNo = event.target.email.value;
+
+  // 🔴 ALREADY BOOKED CHECK
+  if (bookedSeats.includes(seatNo)) {
+    alert("ALREADY BOOKED");
+    return;
+  }
+
   const userDetails = {
     username: event.target.username.value,
-    email: event.target.email.value // seat number
+    email: seatNo
   };
 
   axios
@@ -26,6 +37,7 @@ function handleFormSubmit(event) {
       userDetails
     )
     .then((response) => {
+      bookedSeats.push(seatNo);
       displayUserOnScreen(response.data);
       updateCount();
     })
@@ -58,6 +70,9 @@ function displayUserOnScreen(userDetails) {
         `https://crudcrud.com/api/911db5a47b4a479eb42cd9323902f90a/movieBooking/${userDetails._id}`
       )
       .then(() => {
+        bookedSeats = bookedSeats.filter(
+          (seat) => seat !== userDetails.email
+        );
         userList.removeChild(userItem);
         updateCount();
       });
@@ -69,6 +84,9 @@ function displayUserOnScreen(userDetails) {
         `https://crudcrud.com/api/911db5a47b4a479eb42cd9323902f90a/movieBooking/${userDetails._id}`
       )
       .then(() => {
+        bookedSeats = bookedSeats.filter(
+          (seat) => seat !== userDetails.email
+        );
         userList.removeChild(userItem);
         updateCount();
       });

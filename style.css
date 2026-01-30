@@ -1,4 +1,3 @@
-/* Page background */
 .page-wrapper {
   min-height: 100vh;
   background: linear-gradient(135deg, #1f2937, #111827);
@@ -7,7 +6,6 @@
   justify-content: center;
 }
 
-/* Main card */
 .booking-card {
   width: 100%;
   max-width: 520px;
@@ -15,7 +13,6 @@
   border: none;
 }
 
-/* Title */
 .title {
   text-align: center;
   font-weight: 700;
@@ -28,7 +25,6 @@
   margin-bottom: 20px;
 }
 
-/* Ticket count */
 .ticket-count {
   background: #6366f1;
   color: white;
@@ -38,13 +34,11 @@
   font-weight: 600;
 }
 
-/* Search */
 .search-box {
   border-radius: 30px;
   padding-left: 15px;
 }
 
-/* Add button */
 .btn-add {
   background: linear-gradient(135deg, #6366f1, #4f46e5);
   color: white;
@@ -56,7 +50,6 @@
   opacity: 0.9;
 }
 
-/* Booking list */
 .booking-list .list-group-item {
   display: flex;
   justify-content: space-between;
@@ -67,17 +60,6 @@
   background: #f9fafb;
 }
 
-/* Seat badge */
-.seat-badge {
-  background: #e0e7ff;
-  color: #3730a3;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  margin-left: 8px;
-}
-
-/* Action buttons */
 .action-btns button {
   margin-left: 6px;
   border-radius: 20px;
